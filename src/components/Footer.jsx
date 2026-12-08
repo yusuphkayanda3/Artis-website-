@@ -60,8 +60,8 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="#team" className="hover:text-white">
-                Team
+              <a href="#projects" className="hover:text-white">
+                Projects
               </a>
             </li>
             <li>

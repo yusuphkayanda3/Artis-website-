@@ -3,7 +3,7 @@ import { COMPANY } from '../data/company'
 
 export default function TopBar({ onOpenMap }) {
   return (
-    <div className="bg-brand-navy text-white text-[12px] tracking-wide">
+    <div className="bg-gradient-to-r from-[#000a24] via-brand-navy to-brand-dark text-white text-[12px] tracking-wide">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
         <button
           type="button"

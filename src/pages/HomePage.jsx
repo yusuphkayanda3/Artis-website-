@@ -6,12 +6,13 @@ import HowWeWork from '../components/HowWeWork'
 import About from '../components/About'
 import Services from '../components/Services'
 import Clients from '../components/Clients'
-import Team from '../components/Team'
+import Projects from '../components/Projects'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 import FloatingActions from '../components/FloatingActions'
 import QuoteModal from '../components/QuoteModal'
 import MapModal from '../components/MapModal'
+import TeamModal from '../components/TeamModal'
 import Tracker from '../components/Tracker'
 import { track } from '../lib/api'
 
@@ -19,6 +20,7 @@ export default function HomePage() {
   const [quoteOpen, setQuoteOpen] = useState(false)
   const [quoteService, setQuoteService] = useState('')
   const [mapOpen, setMapOpen] = useState(false)
+  const [teamOpen, setTeamOpen] = useState(false)
 
   const openQuote = (service = '') => {
     if (service) track('event', { type: 'service_quote', label: service, section: 'services' })
@@ -46,10 +48,15 @@ export default function HomePage() {
       <main>
         <Hero onQuote={() => openQuote()} />
         <HowWeWork />
-        <About />
+        <About
+          onMeetTeam={() => {
+            track('event', { type: 'team_open', label: 'Meet the team', section: 'about' })
+            setTeamOpen(true)
+          }}
+        />
         <Services onQuote={openQuote} />
         <Clients />
-        <Team />
+        <Projects />
         <Contact onQuote={openQuote} onOpenMap={openMap} />
       </main>
       <Footer />
@@ -61,6 +68,7 @@ export default function HomePage() {
         onClose={() => setQuoteOpen(false)}
       />
       <MapModal open={mapOpen} onClose={() => setMapOpen(false)} />
+      <TeamModal open={teamOpen} onClose={() => setTeamOpen(false)} />
     </div>
   )
 }

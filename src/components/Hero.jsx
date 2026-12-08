@@ -1,75 +1,92 @@
-import { ArrowRight, Headset } from 'lucide-react'
+import { ArrowRight, Headset, MapPin } from 'lucide-react'
 import { COMPANY } from '../data/company'
-import HeroDevices from './HeroDevices'
 import heroEngineer from '../assets/artis-hero-engineer.webp'
 
 export default function Hero({ onQuote }) {
   return (
-    <section id="home" className="relative min-h-[calc(100svh-10.5rem)] overflow-hidden">
-      {/* Background: deep navy with soft glow and a faint tech grid */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#001133] via-brand-navy to-brand-dark" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_55%,rgba(0,174,255,0.35),transparent_45%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(circle_at_70%_50%,black,transparent_75%)]" />
+    <section id="home" className="relative isolate overflow-hidden bg-[#020c2b] text-white">
+      {/* Gradient base */}
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,#020c2b_0%,#06204f_32%,#0a47a3_68%,#0b8be0_100%)]" />
+      {/* Soft light orbs */}
+      <div className="absolute -top-40 -left-32 -z-10 h-[30rem] w-[30rem] rounded-full bg-brand-cyan/20 blur-3xl" />
+      <div className="absolute top-1/4 -right-32 -z-10 h-[36rem] w-[36rem] rounded-full bg-[#2a7dff]/40 blur-3xl" />
+      <div className="absolute -bottom-48 left-1/3 -z-10 h-[26rem] w-[26rem] rounded-full bg-brand-cyan/15 blur-3xl" />
+      {/* Fine dot texture fading downward */}
+      <div className="absolute inset-0 -z-10 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.8)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
 
-      {/* IT devices drawn behind the engineer */}
-      <HeroDevices className="pointer-events-none absolute right-0 top-0 h-full w-auto max-w-none opacity-40 sm:opacity-70 lg:opacity-100" />
-
-      {/* Engineer cutout, anchored to the bottom right */}
-      <img
-        src={heroEngineer}
-        alt="ARTIS engineer in a hard hat wearing the ARTIS SYSTEMS LIMITED shirt"
-        className="pointer-events-none absolute bottom-0 right-[-12%] h-[68%] w-auto max-w-none object-contain object-bottom opacity-35 drop-shadow-[0_0_40px_rgba(0,174,255,0.25)] sm:right-[-4%] sm:h-[82%] sm:opacity-70 lg:right-[2%] lg:h-[94%] lg:opacity-100 2xl:right-[8%]"
-        fetchPriority="high"
-        decoding="async"
-      />
-      {/* Keeps the headline readable on the left */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/90 via-brand-navy/40 via-45% to-transparent lg:from-brand-navy/70 lg:via-transparent lg:via-55%" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-navy/60 to-transparent" />
-
-      <div className="relative mx-auto flex min-h-[calc(100svh-10.5rem)] max-w-7xl items-center px-4 py-10 sm:px-6 lg:py-12">
-        <div className="max-w-xl lg:max-w-2xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-cyan/50 bg-brand-navy/40 px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-brand-cyan uppercase backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan shadow-[0_0_8px_#00aeff]" />
+      <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 pt-12 sm:px-6 lg:min-h-[calc(100svh-10.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-8">
+        {/* Copy */}
+        <div className="pb-4 lg:pb-28">
+          <div className="inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.22em] text-sky-200 uppercase">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-sky-300" />
             We are ARTIS SYSTEMS LIMITED
           </div>
 
-          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-[3.9rem]">
             Your systems,
             <br />
-            under control <span className="text-brand-cyan">24/7</span>
+            <span className="bg-gradient-to-r from-white via-sky-200 to-brand-cyan bg-clip-text text-transparent">
+              under control 24/7
+            </span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/88 sm:text-lg">
-            {COMPANY.pitch}
-          </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/85">{COMPANY.pitch}</p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={onQuote}
-              className="btn-brand inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[13px] font-bold tracking-wide text-white uppercase transition hover:brightness-110"
+              className="inline-flex items-center gap-2.5 rounded-xl bg-white px-7 py-4 text-sm font-bold text-brand-navy shadow-xl shadow-black/20 transition hover:-translate-y-0.5 hover:bg-sky-50"
             >
               <Headset size={18} />
               Talk to an Expert
             </button>
             <a
               href="#how-we-work"
-              className="inline-flex items-center gap-2 rounded-full border border-white/70 px-6 py-3.5 text-[13px] font-bold tracking-wide text-white uppercase transition hover:bg-white/10"
+              className="inline-flex items-center gap-2.5 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:border-white/60 hover:bg-white/10"
             >
               See how we work
               <ArrowRight size={16} />
             </a>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/40 bg-brand-navy/50 px-3 py-1.5 text-[11px] font-bold tracking-wide text-brand-cyan">
-              <span className="hud-live h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              {COMPANY.activeProject}
+          <div className="mt-10 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 backdrop-blur-md">
+            <span className="hud-live h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            <span className="text-sm">
+              <span className="block text-[11px] font-semibold tracking-[0.18em] text-sky-200 uppercase">
+                Active project
+              </span>
+              <span className="font-semibold text-white">
+                {COMPANY.activeProject.replace(/^Active Projects?:\s*/i, '')}
+              </span>
             </span>
           </div>
         </div>
 
+        {/* Portrait in an arch frame */}
+        <div className="relative mx-auto h-[400px] w-full max-w-md sm:h-[500px] lg:h-[680px] lg:max-w-none">
+          <div className="absolute inset-x-[4%] top-0 bottom-0 rounded-t-[999px] border border-white/10" />
+          <div className="absolute inset-x-[10%] top-[5%] bottom-0 rounded-t-[999px] border border-white/25 bg-gradient-to-b from-white/30 via-white/10 to-transparent shadow-[0_0_80px_rgba(0,174,255,0.25)] backdrop-blur-sm" />
+          <img
+            src={heroEngineer}
+            alt="ARTIS engineer in a hard hat wearing the ARTIS SYSTEMS LIMITED shirt"
+            className="absolute bottom-0 left-1/2 h-[104%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,10,36,0.5)]"
+            fetchPriority="high"
+            decoding="async"
+          />
+          
+        </div>
       </div>
+
+      {/* Curve into the next section */}
+      <svg
+        className="absolute inset-x-0 -bottom-px z-10 block h-10 w-full text-white sm:h-14 lg:h-16"
+        viewBox="0 0 1440 80"
+        preserveAspectRatio="none"
+        aria-hidden
+      >
+        <path d="M0 80V40C240 0 480 0 720 24s480 40 720 0v56z" fill="currentColor" />
+      </svg>
     </section>
   )
 }

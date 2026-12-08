@@ -1,26 +1,14 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, Menu, MessageSquareText, X } from 'lucide-react'
-import { SERVICES, TEAM } from '../data/company'
+import { SERVICES } from '../data/company'
 import Logo from './Logo'
-import yusuph from '../assets/yusuph-kayanda.png'
-import winfrida from '../assets/winfrida-itumbili.png'
-import julias from '../assets/staff-portrait.png'
-
-const PHOTOS = {
-  yusuph,
-  winfrida,
-  julias,
-}
-
-const DIRECTORS = TEAM.filter((member) => member.group === 'directors')
-const TECHNICAL = TEAM.filter((member) => member.group === 'technical')
 
 const LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'How we work', href: '#how-we-work' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services', menu: 'services' },
-  { label: 'Team', href: '#team', menu: 'team' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -31,7 +19,7 @@ export default function Navbar({ onQuote }) {
 
   useEffect(() => {
     const onScroll = () => {
-      const ids = ['home', 'how-we-work', 'about', 'services', 'team', 'contact']
+      const ids = ['home', 'how-we-work', 'about', 'services', 'projects', 'contact']
       let current = '#home'
       for (const id of ids) {
         const el = document.getElementById(id)
@@ -46,14 +34,7 @@ export default function Navbar({ onQuote }) {
   const go = (href) => {
     setOpen(false)
     setOpenMenu(null)
-    setActive(
-      href.startsWith('#team') ||
-        href.startsWith('#yusuph') ||
-        href.startsWith('#winfrida') ||
-        href.startsWith('#julias')
-        ? '#team'
-        : href,
-    )
+    setActive(href)
   }
 
   return (
@@ -101,67 +82,6 @@ export default function Navbar({ onQuote }) {
                           </p>
                         </a>
                       ))}
-                    </div>
-                  </div>
-                )}
-                {openMenu === 'team' && link.menu === 'team' && (
-                  <div className="absolute left-1/2 top-full z-50 w-[340px] -translate-x-1/2 pt-3">
-                    <div className="rounded-xl border border-black/8 bg-white p-4 shadow-xl">
-                      <p className="text-[11px] font-semibold tracking-[0.18em] text-brand uppercase">
-                        Managerial level
-                      </p>
-                      <div className="mt-3 grid gap-2">
-                        {DIRECTORS.map((member) => (
-                          <a
-                            key={member.id}
-                            href={`#${member.id}`}
-                            onClick={() => go('#team')}
-                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-neutral-50"
-                          >
-                            <img
-                              src={PHOTOS[member.photo]}
-                              alt=""
-                              className="h-11 w-11 rounded-full object-cover object-top"
-                            />
-                            <span>
-                              <span className="block text-[13px] font-semibold text-neutral-900">
-                                {member.name}
-                              </span>
-                              <span className="mt-0.5 block text-[12px] text-neutral-500">
-                                {member.role}
-                              </span>
-                            </span>
-                          </a>
-                        ))}
-                      </div>
-                      <p className="mt-4 text-[11px] font-semibold tracking-[0.18em] text-brand uppercase">
-                        Technical
-                      </p>
-                      <p className="mt-1 text-sm font-bold text-brand-navy">CTO</p>
-                      <div className="mt-3 grid gap-2">
-                        {TECHNICAL.map((member) => (
-                          <a
-                            key={member.id}
-                            href={`#${member.id}`}
-                            onClick={() => go('#team')}
-                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-neutral-50"
-                          >
-                            <img
-                              src={PHOTOS[member.photo]}
-                              alt=""
-                              className="h-11 w-11 rounded-full object-cover object-top"
-                            />
-                            <span>
-                              <span className="block text-[13px] font-semibold text-neutral-900">
-                                {member.name}
-                              </span>
-                              <span className="mt-0.5 block text-[12px] text-neutral-500">
-                                {member.role}
-                              </span>
-                            </span>
-                          </a>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 )}
@@ -215,38 +135,6 @@ export default function Navbar({ onQuote }) {
                 >
                   {link.label}
                 </a>
-                {link.menu === 'team' && (
-                  <div className="mt-2 ml-1 grid gap-2 border-l border-black/10 pl-3">
-                    <p className="text-[11px] font-semibold tracking-[0.16em] text-brand uppercase">
-                      Managerial level
-                    </p>
-                    {DIRECTORS.map((member) => (
-                      <a
-                        key={member.id}
-                        href={`#${member.id}`}
-                        onClick={() => go('#team')}
-                        className="text-sm text-neutral-600"
-                      >
-                        {member.name}
-                        <span className="block text-xs text-neutral-400">{member.role}</span>
-                      </a>
-                    ))}
-                    <p className="mt-2 text-[11px] font-semibold tracking-[0.16em] text-brand uppercase">
-                      Technical · CTO
-                    </p>
-                    {TECHNICAL.map((member) => (
-                      <a
-                        key={member.id}
-                        href={`#${member.id}`}
-                        onClick={() => go('#team')}
-                        className="text-sm text-neutral-600"
-                      >
-                        {member.name}
-                        <span className="block text-xs text-neutral-400">{member.role}</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
               </div>
             ))}
             <div className="mt-1 grid gap-2 border-t border-black/5 pt-3">

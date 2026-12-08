@@ -1,22 +1,7 @@
 import { useId, useState } from 'react'
 import { ChevronDown, Users } from 'lucide-react'
 import { STAFF, TEAM } from '../data/company'
-import yusuph from '../assets/avatar-yusuph.webp'
-import winfrida from '../assets/avatar-winfrida.webp'
-import julias from '../assets/avatar-julias.webp'
-import twalibu from '../assets/twalibu-sabur.webp'
-import neema from '../assets/neema-kayanda.webp'
-import bill from '../assets/bill-yusuph.webp'
-
-/* Register staff photos here: key used in company.js -> imported image. */
-const PHOTOS = {
-  yusuph,
-  winfrida,
-  julias,
-  twalibu,
-  neema,
-  bill,
-}
+import { PHOTOS } from '../data/photos'
 
 function initials(name = '') {
   return name

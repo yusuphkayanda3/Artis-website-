@@ -2,12 +2,12 @@ import { ClipboardList, Headset, Wrench } from 'lucide-react'
 
 const STEPS = [
   {
-    title: 'We listen on site',
-    text: 'We start with your place: what is already working, what keeps failing, and how your people actually use the systems.',
+    title: 'We learn business needs',
+    text: 'We start with your needs: what is already working, what keeps failing, and how your people actually use the systems.',
     icon: ClipboardList,
   },
   {
-    title: 'We plan, then we install',
+    title: 'We plan, then we solve',
     text: 'You get a clear plan before tools go in. Work is explained in plain language.',
     icon: Wrench,
   },
@@ -29,7 +29,7 @@ export default function HowWeWork() {
           A simple path from first visit to ongoing support
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-center text-neutral-600">
-          ARTIS does not drop equipment and disappear. The same local team that
+          Artis Systems Limited does not drop a tool and disappear. The same local team that
           assesses the site is the team you can call afterwards.
         </p>
         <ol className="mt-12 grid gap-6 md:grid-cols-3">

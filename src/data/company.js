@@ -1,5 +1,5 @@
 export const COMPANY = {
-  name: 'ARTIS SYSTEMS LIMITED',
+  name: 'artis|Software | AI | Automation | Security systems',
   shortName: 'ARTIS',
   address: 'Sukari House,3rd Floor,Sokoine/Ohio street,Dar es salaam',
   operations: 'Zanzibar, Mainland',
@@ -7,7 +7,7 @@ export const COMPANY = {
   whatsapp: '255759002135',
   website: 'https://artissystems.co.tz',
   pitch:
-    'Your technology partner that listens to your needs, explains the work clearly, solves and stays!',
+    'Your technology partner that listens to your business needs, explains the work clearly, solves and stays!',
   activeProject: 'Active Projects: ICT/Data Link - Elyon Ltd',
   map: {
     lat: -6.8163,
@@ -94,16 +94,25 @@ export const TEAM = [
     level: 'Director',
     group: 'directors',
     photo: 'yusuph',
-    bio: 'He is a seasoned technology and telecommunications professional with over 15 years of experience across the IT and Telecom industry. Throughout his career, he has made significant contributions to technology innovation, digital transformation, IT infrastructure, telecommunications solutions, and technology-integrated business development.',
+    bio: 'He is a founder and CEO,a seasoned technology and telecommunications professional with over 1O years of experience across the IT and Telecom industry. Throughout his career, he has made significant contributions to technology innovation, digital transformation, IT infrastructure, telecommunications solutions, and technology-integrated business development.',
   },
   {
     id: 'winfrida-itumbili',
-    name: 'Winfrida Paul Itumbili',
+    name: 'Winfrida  Itumbili',
     role: 'Company Secretary',
     level: 'Director',
     group: 'directors',
     photo: 'winfrida',
-    bio: 'She is a dedicated professional Company Secretary committed to supporting effective corporate administration, organizational governance, and business operations.\n\nIn her role as Company Secretary, Winfrida contributes to maintaining strong administrative and governance structures, coordinating corporate documentation, supporting regulatory compliance, and facilitating effective communication between management and relevant stakeholders.',
+    bio: 'She is a Co-founder and dedicated Company Secretary committed to supporting effective corporate administration, organizational governance, and business operations.\n\nIn her role as Company Secretary, Winfrida contributes to maintaining strong administrative and governance structures, coordinating corporate documentation, supporting regulatory compliance, and facilitating effective communication between management and relevant stakeholders.',
+  },
+  {
+    id: 'samwel-shigongo',
+    name: 'Samwel Shigongo',
+    role: 'Board Member',
+    level: 'Director',
+    group: 'directors',
+    photo: 'samwel',
+    bio: "Samwel Shigongo is a Certified Public Surveyor with seven years of professional experience in project management, strategic planning, and leadership.\n\nAs a Board Director – Strategy & Corporate Development at Artis Systems Limited, Samwel contributes to the company's strategic direction, long-term development, and corporate growth initiatives. His role focuses on strategic planning, identifying growth opportunities, strengthening organizational structures, and providing strategic guidance to support the company's business objectives.",
   },
   {
     id: 'julias-haule',
@@ -111,7 +120,7 @@ export const TEAM = [
     role: 'Chief Technical Officer',
     group: 'technical',
     photo: 'julias',
-    bio: 'Julias leads the technical side of ARTIS SYSTEMS LIMITED. He oversees systems design, ICT and data links, installations, and the quality of work on site so every project is built to run clearly and stay supported.',
+    bio: 'Julias leads the technical side of Artis Systems Limited. He oversees systems design, ICT and data links, installations, and the quality of work on site so every project is built to run clearly and stay supported.',
   },
 ]
 
@@ -178,22 +187,47 @@ export const STAFF = [
   {
     id: 'twalibu-sabur',
     name: 'Twalibu Sabur',
-    role: 'Project Manager/Safety',
+    role: 'Project Manager',
     department: 'Zanzibar Branch',
     photo: 'twalibu',
+     bio: 'An experienced Project Manager based in Zanzibar, responsible for coordinating, supervising, and overseeing project execution to ensure successful delivery within established timelines, quality standards, and operational requirements..\n\nIn addition to his project management responsibilities, he provides strategic oversight of Health, Safety and Environment (HSE) across all company projects, ensuring that safety procedures, risk management measures, and regulatory compliance standards are consistently implemented.',
   },
   {
     id: 'neema-kayanda',
     name: 'Neema Kayanda',
-    role: 'Head of Customer Experience',
-    department: 'Customer Care',
+    role: 'Chief Customer Experience Officer',
+    department: '',
     photo: 'neema',
+    bio: 'She serves as the Chief Customer Experience Officer at Artis Systems Limited, where she leads the companys customer experience strategy,focusing on building strong client relationships, enhancing customer satisfaction, and ensuring exceptional service delivery..\n\n She oversees customer engagement, client relations, service quality, and customer support initiatives, ensuring that every interaction with Artis reflects the companys commitment to professionalism, reliability, and customer value.',
+
   },
   {
     id: 'bill-yusuph',
-    name: 'Bill Yusuph',
+    name: 'Bill Frank',
     role: 'Head of Marketing',
     department: 'Marketing',
     photo: 'bill',
+  },
+]
+
+/* Projects shown in the "Our projects" section. */
+export const PROJECTS = [
+  {
+    id: 'adundo-travels',
+    name: 'Adundo Travels Limited',
+    url: 'https://adundotravels.co.tz',
+    summary: 'Flights, hotel reservations, car rental, visa assistance and safaris across Tanzania and beyond.',
+  },
+  {
+    id: 'avowal',
+    name: 'Avowal',
+    url: '', // add the website address to make this card clickable
+    summary: 'Currency processing equipment such as multi-pocket sorters, with an online shop and solutions.',
+  },
+  {
+    id: 'tanves-enterprises',
+    name: 'Tanves Enterprises',
+    url: '', // add the website address to make this card clickable
+    summary: 'Supplier of veterinary equipment, agricultural equipment and pet accessories.',
   },
 ]
